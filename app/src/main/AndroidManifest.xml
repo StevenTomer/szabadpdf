@@ -38,5 +38,22 @@
                 <data android:mimeType="application/pdf" />
             </intent-filter>
         </activity>
+
+        <!--
+            Gives a PDF to an app that asks for one (a web page's "choose a PDF", a document
+            manager's "add from..."): scan a new one, or pick one. Standard GET_CONTENT, so
+            neither app needs to know about the other.
+        -->
+        <activity
+            android:name=".ProvidePdfActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

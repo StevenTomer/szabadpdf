@@ -51,7 +51,7 @@ import java.util.Locale
  * file; [onClose] is called after the user leaves (unsaved pages are discarded first).
  *
  * With [onPages], the pages are added to an existing document instead of saved: [onPages] gets
- * them as a temporary PDF file.
+ * them as a temporary PDF file. [doneLabel], if given, is what the button that finishes says then.
  */
 @Composable
 fun ScanScreen(
@@ -59,6 +59,7 @@ fun ScanScreen(
     onSaved: (Uri) -> Unit,
     onClose: () -> Unit,
     onPages: ((java.io.File) -> Unit)? = null,
+    doneLabel: String? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -126,6 +127,7 @@ fun ScanScreen(
                 onSave = { if (onPages != null) viewModel.finishForInsert() else saveAs.launch(defaultName()) },
                 saveLabel = when {
                     onPages == null -> "Save PDF"
+                    doneLabel != null -> doneLabel
                     state.pages.size == 1 -> "Add 1 page"
                     else -> "Add ${state.pages.size} pages"
                 },

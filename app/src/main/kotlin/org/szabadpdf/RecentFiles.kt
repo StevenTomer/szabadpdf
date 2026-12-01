@@ -80,7 +80,8 @@ class RecentFiles(private val context: Context) {
         }
     }.getOrDefault(emptyList())
 
-    private fun displayName(uri: Uri): String? = runCatching {
+    /** The name [uri] is shown by (its provider's display name), if it says. */
+    fun displayName(uri: Uri): String? = runCatching {
         context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
             if (c.moveToFirst()) c.getString(0) else null
         }

@@ -26,6 +26,9 @@ No ads, no tracking, no watermarks, no paid tiers. Licensed under the [AGPL-3.0]
   picker for cloud drives and as a fallback
 - Document properties: view and edit the title, author, subject and keywords
 - Share, save as, print; open and save files anywhere through Android's file picker
+- Gives PDFs to apps that ask for one (Android's GET_CONTENT, e.g. a web page's "choose a PDF"
+  button): SzabadPDF is listed in the chooser; scan a new PDF, or pick a recent or other one, and
+  it goes back to that app
 
 **Later**
 - Cryptographic digital signatures
@@ -46,7 +49,7 @@ Minimum Android version: 8.0 (API 26).
 ## Project structure
 
 ```
-app/                  home screen, recent files, file picker, "Open with" handling
+app/                  home screen, recent files, file picker, "Open with" handling, giving PDFs (GET_CONTENT)
 core/ui/              small shared Compose pieces (tooltips)
 core/pdf/             Kotlin wrapper around MuPDF: opening, rendering, search, links, outline,
                       rebuilding page lists and safely writing files back

@@ -14,8 +14,8 @@ android {
         applicationId = "org.szabadpdf"
         minSdk = 26
         targetSdk = 37
-        versionCode = 11
-        versionName = "0.6.4"
+        versionCode = 12
+        versionName = "0.6.5"
     }
     buildFeatures { compose = true }
     // The APK is downloaded directly, so its native libraries are stored compressed: a much
